@@ -73,32 +73,6 @@ export const constantRoutes: RouteRecordRaw[] = [
       }
     ]
   },
-
-  // {
-  //   path: "/link",
-  //   meta: {
-  //     title: "外链",
-  //     svgIcon: "link"
-  //   },
-  //   children: [
-  //     {
-  //       path: "https://juejin.cn",
-  //       component: () => {},
-  //       name: "Link1",
-  //       meta: {
-  //         title: "掘金"
-  //       }
-  //     },
-  //     {
-  //       path: "https://jitrioe.com/",
-  //       component: () => {},
-  //       name: "Link2",
-  //       meta: {
-  //         title: "集萃中科"
-  //       }
-  //     }
-  //   ]
-  // },
   {
     path: "/table",
     component: Layouts,
@@ -115,15 +89,6 @@ export const constantRoutes: RouteRecordRaw[] = [
         name: "ElementPlus",
         meta: {
           title: "Element Plus",
-          keepAlive: true
-        }
-      },
-      {
-        path: "vxe-table",
-        component: () => import("@/views/table/vxe-table/index.vue"),
-        name: "VxeTable",
-        meta: {
-          title: "Vxe Table",
           keepAlive: true
         }
       }
@@ -225,22 +190,6 @@ export const constantRoutes: RouteRecordRaw[] = [
         name: "UseFetchSelect",
         meta: {
           title: "useFetchSelect"
-        }
-      },
-      {
-        path: "use-fullscreen-loading",
-        component: () => import("@/views/hook-demo/use-fullscreen-loading.vue"),
-        name: "UseFullscreenLoading",
-        meta: {
-          title: "useFullscreenLoading"
-        }
-      },
-      {
-        path: "use-watermark",
-        component: () => import("@/views/hook-demo/use-watermark.vue"),
-        name: "UseWatermark",
-        meta: {
-          title: "useWatermark"
         }
       }
     ]
