@@ -31,11 +31,18 @@ export default ({ mode }: ConfigEnv): UserConfigExport => {
       strictPort: false,
       /** 接口代理 */
       proxy: {
-        "/api/v1": {
-          target: "https://xxx.xxx.xx",
-          ws: true,
-          /** 是否允许跨域 */
-          changeOrigin: true
+        "/tenant-api": {
+          // target: 'http://localhost:8080/',
+          target: "http://dev.ems-frontend.jscoe.cn/",
+          // target: "http://172.16.46.23:8080/",
+          changeOrigin: true,
+          secure: false
+        },
+        "/boss-api": {
+          // target: 'http://localhost:8080/',
+          target: "http://dev.ems-frontend.jscoe.cn/",
+          changeOrigin: true,
+          secure: false
         }
       },
       /** 预热常用文件，提高初始页面加载速度 */

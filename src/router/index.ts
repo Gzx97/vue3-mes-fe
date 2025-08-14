@@ -73,6 +73,23 @@ export const constantRoutes: RouteRecordRaw[] = [
       }
     ]
   },
+  // 主数据
+  {
+    path: "/master-data",
+    component: Layouts,
+    name: "MasterData",
+    meta: { title: "主数据", elIcon: "House", alwaysShow: true },
+    children: [
+      {
+        path: "material-management",
+        component: () => import("@/views/hook-demo/use-fetch-select.vue"),
+        name: "material-management",
+        meta: {
+          title: "基础物料管理"
+        }
+      }
+    ]
+  },
   {
     path: "/table",
     component: Layouts,
@@ -80,7 +97,8 @@ export const constantRoutes: RouteRecordRaw[] = [
     name: "Table",
     meta: {
       title: "表格",
-      elIcon: "Grid"
+      elIcon: "Grid",
+      alwaysShow: true
     },
     children: [
       {

@@ -11,18 +11,23 @@ export function getLoginCodeApi() {
 
 /** 登录并返回 Token */
 export function loginApi(data: Login.LoginRequestData) {
-  return Promise.resolve({
-    code: 0,
-    data: {
-      token: "token-admin"
-    },
-    message: "登录成功"
-  })
   return request<Login.LoginResponseData>({
-    url: "users/login",
+    url: "/sign-in/account",
     method: "post",
     data
   })
+  // return Promise.resolve({
+  //   code: 0,
+  //   data: {
+  //     token: "token-admin"
+  //   },
+  //   message: "登录成功"
+  // })
+  // return request<Login.LoginResponseData>({
+  //   url: "users/login",
+  //   method: "post",
+  //   data
+  // })
 }
 
 /** 获取用户详情 */

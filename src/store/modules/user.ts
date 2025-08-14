@@ -5,9 +5,10 @@ import { useTagsViewStore } from "./tags-view"
 import { useSettingsStore } from "./settings"
 import { getToken, removeToken, setToken } from "@/utils/cache/cookies"
 import { resetRouter } from "@/router"
-import { loginApi, getUserInfoApi } from "@/api/login"
+import { getUserInfoApi } from "@/api/login"
 import { type LoginRequestData } from "@/api/login/types/login"
 import routeSettings from "@/config/route"
+import { accountSignIn, queryActorMember } from "@/api/account"
 
 export const useUserStore = defineStore("user", () => {
   const token = ref<string>(getToken() || "")
@@ -18,10 +19,12 @@ export const useUserStore = defineStore("user", () => {
   const settingsStore = useSettingsStore()
 
   /** 登录 */
-  const login = async ({ username, password, code }: LoginRequestData) => {
-    const { data } = await loginApi({ username, password, code })
-    setToken(data.token)
-    token.value = data.token
+  const login = async ({ account, password }: LoginRequestData) => {
+    await accountSignIn({ account, password: password }).then((res) => {
+      setToken(res.token)
+      token.value = res.token
+    })
+    queryActorMember()
   }
   /** 获取用户详情 */
   const getInfo = async () => {
